@@ -1,0 +1,22 @@
+ai-schedule-assistant/
+│
+├── app.py                 # 项目的统一入口（如果是命令行运行就是主脚本，如果是Streamlit就是UI入口）
+│
+├── core/                  # 核心逻辑层（AI和业务逻辑）
+│   ├── __init__.py
+│   ├── llm_client.py      # 专门负责与大模型 API 进行通信、重试、错误处理
+│   ├── prompt_manager.py  # 集中管理所有的 Prompt 模板（把长文本从代码里抽离出来）
+│   └── scheduler.py       # 排班核心逻辑（组装 Prompt、调用 LLM、校验结果是否冲突）
+│
+├── utils/                 # 工具函数层（与 AI 无关的通用代码）
+│   ├── __init__.py
+│   ├── time_parser.py     # 时间处理工具（比如把“下周一”转为具体的日期格式）
+│   └── file_handler.py    # 负责读取和写入文件（比如读取你的课表JSON或CSV）
+│
+├── data/                  # 数据存放区
+│   ├── my_classes.json    # 你的固定课表（约束条件）
+│   └── my_tasks.json      # 你要测试的待办任务列表
+│
+├── .env                   # 环境变量文件（存放你的 API Key，绝对不能上传到 GitHub！）
+├── .gitignore             # Git 忽略文件（配置不要把 .env 和测试产生的数据传到云端）
+└── requirements.txt       # 项目依赖清单（比如 openai, requests, python-dotenv 等）
