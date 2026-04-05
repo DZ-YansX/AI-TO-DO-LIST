@@ -1,0 +1,8 @@
+[
+  {"name": "高数", "time": "周一 9:00-10:00", "type": "fixed"},
+  {"name": "英语", "time": "周三 18:00-19:00", "type": "fixed"},
+  {"name": "体育", "time": "周五 20:00-21:00", "type": "fixed"},
+  {"name": "背六级单词", "type": "flexible", "priority": "high"},
+  {"name": "做题", "type": "flexible", "priority": "medium"},
+  {"name": "玩游戏", "type": "flexible", "priority": "low"}
+]
